@@ -28,10 +28,7 @@ Instead of creating a new random split of BJTU-RAO data, users can:
 3. Compare results using the [official PHM data challenge](https://2024.icphm.org/) labels and scoring protocol using Z metric:
 
 $$
-Z = 0.4\,\mathrm{Accuracy}
-  + 0.2\,\mathrm{Precision}
-  + 0.2\,\mathrm{Recall}
-  + 0.2\,F_1
+Z = 0.4 \text{Accuracy} + 0.2 \text{Precision} + 0.2 \text{Recall} + 0.2 F_1
 $$
 
 This enables fairer comparison between methods while preserving the larger scale and accessibility of the BJTU-RAO dataset.
