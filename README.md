@@ -1,8 +1,13 @@
 ## Reproducible Benchmarking with BJTU-RAO and PHM Beijing Data Challenge
 
-A major challenge when using the BJTU-RAO dataset is the lack of a standardized train/test split. Different studies often create their own splits, making direct comparison of reported performance difficult.
+A major challenge when using the BJTU-RAO dataset is the lack of a standardized train/test split. Different studies often create their own splits (random splits, leakage-risky splits, etc.), making direct comparison of reported performance difficult.
 
 This repository provides a reproducible evaluation pipeline by linking the publicly available **BJTU-RAO Bogie dataset** with the **PHM Beijing Data Challenge** benchmark protocol.
+
+### Updates
+
+* **05/08/2026** - Successfully mapped 294/306 PHM test samples
+* **11/08/2026** - Based on the consistent pattern, BJTU samples 1-6 are used for PHM test samples. We can infer that the same is true for the remaining 12 unmapped samples. Thus, only BJTU samples 7-9 should be used for training to avoid the train/test data leakage.
 
 ## First Few Mappings
 
@@ -18,15 +23,22 @@ This repository provides a reproducible evaluation pipeline by linking the publi
 
 Instead of creating a new random split of BJTU-RAO data, users can:
 
-1. Train models using the original BJTU-RAO recordings that are not used in PHM test set.
-2. Use the PHM Beijing Data Challenge test samples as a fixed benchmark evaluation set.
-3. Compare results using the official PHM challenge labels and scoring protocol.
+1. Train models using the original BJTU-RAO recordings that are not used in PHM test set, i.e. BJTU samples 7,8,9 (load = -10kN).
+2. Use the PHM Beijing Data Challenge test samples as a fixed benchmark evaluation set, i.e. BJTU samples 1-6.
+3. Compare results using the [official PHM data challenge](https://2024.icphm.org/) labels and scoring protocol using Z metric:
+
+$$
+Z = 0.4\,\mathrm{Accuracy}
+  + 0.2\,\mathrm{Precision}
+  + 0.2\,\mathrm{Recall}
+  + 0.2\,F_1
+$$
 
 This enables fairer comparison between methods while preserving the larger scale and accessibility of the BJTU-RAO dataset.
 
 ### Dataset Relationship
 
-The PHM Beijing test samples are derived from the BJTU-RAO recordings.
+The PHM Beijing dataset (data challenge 2024) is a subset of BJTU-RAO dataset. 
 
 Three (3) channels were removed in the PHM Beijing dataset:
 
@@ -54,4 +66,5 @@ Three (3) channels were removed in the PHM Beijing dataset:
 
 The mapping scripts do not redistribute any dataset files. Users must obtain BJTU-RAO and PHM Beijing datasets from their original sources and run the provided scripts locally.
 
-Currently, we only recovered mappings for 294 of 306 PHM Test samples. The remaining 12 samples, belonging to fault classes M0_G2_LA0_RA0 and M1_G5_LA1_RA1, could not be matched exactly to the public BJTU-RAO release using our methodology.
+Currently, we only recovered mappings for 294 of 306 PHM Test samples. The remaining 12 samples, belonging to fault classes M0_G2_LA0_RA0 and M1_G5_LA1_RA1, could not be matched exactly to the public BJTU-RAO release using our methodology. Fortunately, due to consistent pattern, we can infer that the remaining 12 PHM test samples belong to samples 1-6 of BJTU-RAO.
+
