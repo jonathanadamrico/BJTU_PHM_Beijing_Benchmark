@@ -68,3 +68,4 @@ The mapping scripts do not redistribute any dataset files. Users must obtain BJT
 
 Currently, we only recovered mappings for 294 of 306 PHM Test samples. The remaining 12 samples, belonging to fault classes M0_G2_LA0_RA0 and M1_G5_LA1_RA1, could not be matched exactly to the public BJTU-RAO release using our methodology. Fortunately, due to consistent pattern, we can infer that the remaining 12 PHM test samples belong to samples 1-6 of BJTU-RAO.
 
+
