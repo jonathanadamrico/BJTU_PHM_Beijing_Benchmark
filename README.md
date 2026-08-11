@@ -54,4 +54,9 @@ Three (3) channels were removed in the PHM Beijing dataset:
 
 The mapping scripts do not redistribute any dataset files. Users must obtain BJTU-RAO and PHM Beijing datasets from their original sources and run the provided scripts locally.
 
-Currently, we only recovered mappings for 294 of 306 PHM Test samples. The remaining 12 samples, belonging to fault classes M0_G2_LA0_RA0 and M1_G5_LA1_RA1, could not be matched exactly to the public BJTU-RAO release using our methodology.
+Currently, we only recovered mappings for 294 of 306 PHM Test samples. The remaining 12 samples, belonging to fault classes M0_G2_LA0_RA0 and M1_G5_LA1_RA1, could not be matched exactly to the public BJTU-RAO release using our methodology. Fortunately, due to consistent pattern, we can infer that the remaining 12 PHM test samples belong to samples 1-6 of BJTU-RAO.
+
+### Updates
+
+* 05/08/2026 - Successfully mapped 294/306 PHM test samples
+* 11/08/2026 - Based on the consistent pattern, BJTU samples 1-6 are used for PHM test samples. We can infer that the same is true for the remaining 12 unmapped samples. Thus, only BJTU samples 7-9 should be used for training to avoid the train/test data leakage.  
